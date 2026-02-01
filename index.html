@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>My Special Message</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- ЗАГАЛЬНІ СТИЛІ --- */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent; /* Прибираємо синє виділення при кліку на мобільному */
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            height: 100vh;
+            height: -webkit-fill-available; /* Виправлення для Safari на iOS */
+            margin: 0;
+            background-color: #fce4ec;
+            font-family: 'Dancing Script', cursive;
+            overflow: hidden; /* Заборона скролу */
+            padding-bottom: 15vh;
+            position: fixed; /* Фіксуємо body, щоб уникнути "гумового" скролу на iOS */
+            width: 100%;
+        }
+
+        html {
+            height: -webkit-fill-available;
+        }
+
+        /* --- КОНТЕЙНЕР СЕРЦЯ --- */
+        .heart-container {
+            position: absolute;
+            top: 35%; /* Трохи вище для мобільних екранів */
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90vw;
+            max-width: 400px;
+            aspect-ratio: 1/1;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .heart-svg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            fill: #ff0000;
+            filter: drop-shadow(0 5px 15px rgba(255,0,0,0.3));
+        }
+
+        .heart-text {
+            position: relative;
+            z-index: 2;
+            color: white;
+            font-size: clamp(1.4rem, 7vw, 2.2rem);
+            text-align: center;
+            width: 80%; 
+            line-height: 1.3;
+            pointer-events: none;
+            text-shadow: 1px 2px 5px rgba(0,0,0,0.2);
+            padding-bottom: 20px;
+        }
+
+        /* --- КНОПКИ --- */
+        .ui-wrapper {
+            position: relative;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 120px; /* Менша висота для мобілок */
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px; /* Більш закруглені */
+            cursor: pointer;
+            text-transform: uppercase;
+            font-family: sans-serif;
+            font-weight: 900;
+            position: absolute;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            touch-action: manipulation; /* Оптимізація для тач-скрінів */
+        }
+
+        #yesBtn { 
+            background-color: #ff0000; 
+            color: white; 
+            left: 50%; 
+            transform: translateX(-110%); 
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+            z-index: 101; 
+        }
+
+        #noBtn { 
+            background-color: #333; 
+            color: white; 
+            left: 50%; 
+            transform: translateX(10%); 
+            z-index: 100; 
+        }
+
+        /* --- ФІНАЛЬНИЙ ЕКРАН --- */
+        #loveMessage {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #fce4ec;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #d32f2f;
+            z-index: 2000;
+            text-align: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            padding: 20px;
+            overflow-y: auto; /* Якщо текст довгий, можна буде проскролити */
+        }
+
+        #loveMessage.active { visibility: visible; opacity: 1; }
+
+        .final-title {
+            font-size: clamp(1.8rem, 8vw, 2.8rem);
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .final-body {
+            font-size: clamp(1.1rem, 5vw, 1.6rem);
+            line-height: 1.5;
+            max-width: 90%;
+        }
+
+        .bg-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 2001;
+            animation: floatHeart 3s linear forwards;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(10vh) scale(0); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) scale(1.5) rotate(45deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-container">
+        <svg class="heart-svg" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <div class="heart-text">
+            <span>Will you stay by my side until the very end?</span>
+        </div>
+    </div>
+
+    <div class="ui-wrapper">
+        <button id="yesBtn">YES</button>
+        <button id="noBtn">NO</button>
+    </div>
+
+    <div id="loveMessage">
+        <div class="final-title">I also want to be with you until the end...</div>
+        <div class="final-body">
+            I want to thank you for everything you do for me. Thank you for your love, your kindness, your sincerity, and your devotion. Thank you simply for being by my side. Thank you, my sweetheart. I love you beyond words and I dream of us being happy together for the rest of our lives.
+        </div>
+    </div>
+
+    <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const loveMessage = document.getElementById('loveMessage');
+
+    let clickCount = 0;
+    const maxClicks = 3; // Змінено на 3 кліки
+
+    noBtn.addEventListener('click', (e) => {
+        clickCount++;
+        
+        if (clickCount < maxClicks) {
+            // Збільшуємо YES
+            const newScale = 1 + (clickCount * 0.8);
+            yesBtn.style.transform = `translateX(-110%) scale(${newScale})`;
+            
+            // Посуваємо NO далі вправо (збільшуємо translateX)
+            const noShift = 10 + (clickCount * 25);
+            noBtn.style.transform = `translateX(${noShift}%)`;
+        }
+
+        if (clickCount >= maxClicks) {
+            // На 3-й клік ховаємо НІ і ставимо ТАК по центру
+            noBtn.style.display = 'none';
+            yesBtn.style.left = '50%';
+            yesBtn.style.transform = `translateX(-50%) scale(2.8)`;
+        }
+    });
+
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('bg-heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.bottom = '-10vh';
+        heart.style.fontSize = (Math.random() * 30 + 10) + 'px';
+        document.body.appendChild(heart);
+        
+        setTimeout(() => heart.remove(), 3000);
+    }
+
+    yesBtn.addEventListener('click', () => {
+        loveMessage.classList.add('active');
+        setInterval(createHeart, 150);
+    });
+
+    document.addEventListener('touchstart', function (event) {
+        if (event.touches.length > 1) {
+            event.preventDefault();
+        }
+    }, { passive: false });
+</script>
+</body>
+</html>
